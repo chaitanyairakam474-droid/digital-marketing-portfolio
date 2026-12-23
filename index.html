@@ -1,280 +1,1031 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Irakam Chaithanya | Digital Marketing Portfolio</title>
-    
-    <!-- Google Fonts -->
+
+    <meta name="description"
+          content="Explore Irakam Chaithanya's digital marketing portfolio, SEO projects, AEO, Google Ads, certifications and marketing projects.">
+
+    <meta name="keywords"
+          content="Irakam Chaithanya, Digital Marketing, SEO, AEO, Google Ads, Content Marketing, Email Marketing">
+
+    <meta name="author" content="Irakam Chaithanya">
+
+    <link rel="canonical"
+          href="https://chaitanyairakam474-droid.github.io/digital-marketing-portfolio/">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
-    <!-- FontAwesome -->
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-    
-    <!-- AOS Animation Library -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
-    
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
     <style>
-        /* ====== SKILLS CSS ====== */
+        :root {
+            --primary: #173b65;
+            --secondary: #167d91;
+            --accent: #e5a93d;
+            --dark: #172334;
+            --light: #f4f7fb;
+            --white: #ffffff;
+            --text: #526174;
+            --border: #e2e8f0;
+            --shadow: 0 12px 35px rgba(23, 59, 101, 0.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background: var(--white);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            background: rgba(255,255,255,0.97);
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav ul a {
+            color: var(--dark);
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul a:hover {
+            color: var(--secondary);
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 520px;
+            padding: 110px 8%;
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, #112b4b, #176c83);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-tag {
+            background: rgba(255,255,255,0.13);
+            padding: 7px 18px;
+            border-radius: 30px;
+            font-size: 12px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: #ffd27c;
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin: 8px auto;
+            color: #e5edf6;
+            font-size: 15px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-block;
+            padding: 12px 23px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #172334;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        .btn-secondary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            opacity: 0.9;
+        }
+
+        /* GENERAL SECTIONS */
+
+        section:not(.hero) {
+            padding: 75px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 29px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 38px;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        #about, #projects, #certificates {
+            background: var(--light);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 32px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-content p {
+            color: var(--text);
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        /* CARDS */
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 23px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 27px;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--secondary);
+        }
+
+        .card h3 {
+            font-size: 17px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .card h4 {
+            font-size: 13px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--text);
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .card .btn {
+            margin: 4px 3px 4px 0;
+        }
+
+        /* TRAINING */
+
+        .training-date {
+            display: inline-block;
+            background: #e7f4f6;
+            color: var(--secondary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        /* SKILLS */
+
         #skills {
-            padding: 70px 50px;
-            max-width: 1100px;
+            background: white;
+        }
+
+        .skill-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 13px;
+            max-width: 950px;
             margin: auto;
         }
-        .skill {
-            margin-bottom: 25px;
-        }
-        .skill p {
-            margin-bottom: 8px;
+
+        .skill-tags span {
+            background: #edf3f8;
+            color: var(--primary);
+            padding: 11px 19px;
+            border-radius: 30px;
+            font-size: 13px;
             font-weight: 600;
+            border: 1px solid #dce7f0;
+            transition: 0.3s;
         }
-        .skill-bar {
-            height: 25px;
-            border-radius: 20px;
-            background: #e0e0ff;
-            overflow: hidden;
-            position: relative;
-        }
-        .fill {
-            height: 100%;
-            width: 0;
-            border-radius: 20px;
+
+        .skill-tags span:hover {
+            background: var(--primary);
             color: white;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            padding-right: 10px;
-            box-sizing: border-box;
-            transition: width 1.5s ease-in-out;
         }
-        /* Gradient based on percentage */
-        .fill[data-width="90%"] { background: linear-gradient(90deg, #4caf50, #81c784); }
-        .fill[data-width="85%"] { background: linear-gradient(90deg, #2196f3, #64b5f6); }
-        .fill[data-width="80%"] { background: linear-gradient(90deg, #ff9800, #ffb74d); }
-        .fill[data-width="75%"] { background: linear-gradient(90deg, #f44336, #e57373); }
-        
-        /* Contact Section */
-        #contact {
-            padding: 70px 50px;
-            background: #f7f7ff;
+
+        /* PROJECTS */
+
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        /* RESUMES */
+
+        #resumes {
+            background: #edf3f8;
+        }
+
+        .resume-card {
+            border-top: 4px solid var(--secondary);
+        }
+
+        .resume-label {
+            display: inline-block;
+            font-size: 11px;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* CERTIFICATES */
+
+        .certificate-card {
             text-align: center;
         }
-        #contact a {
-            display: block;
-            margin-top: 10px;
-            font-size: 18px;
-            color: #333;
-            text-decoration: none;
-            font-weight: 600;
+
+        .certificate-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
         }
-        #contact a:hover {
-            color: #4a4aff;
+
+        /* CONTACT */
+
+        #contact {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        #contact .section-title {
+            color: white;
+        }
+
+        #contact .section-subtitle {
+            color: #dbe6f1;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .contact-links a {
+            color: white;
+            padding: 12px 18px;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 8px;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .contact-links a:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            background: #10263e;
+            color: #dbe6f1;
+            padding: 22px;
+            font-size: 12px;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 768px) {
+
+            nav {
+                justify-content: center;
+                padding: 14px 5%;
+            }
+
+            nav ul {
+                justify-content: center;
+                gap: 10px 16px;
+            }
+
+            nav ul a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 80px 6%;
+                min-height: 450px;
+            }
+
+            .hero p {
+                font-size: 13px;
+            }
+
+            section:not(.hero) {
+                padding: 55px 6%;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .about-content {
+                padding: 22px;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-links a {
+                width: 100%;
+                max-width: 320px;
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <!-- Navigation -->
-    <nav data-aos="fade-down">
+    <!-- NAVIGATION -->
+
+    <nav>
         <div class="logo">Chaithanya | Portfolio</div>
+
         <ul>
             <li><a href="#about">About</a></li>
+            <li><a href="#training">Training</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#resumes">Resumes</a></li>
             <li><a href="#certificates">Certificates</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero" data-aos="fade-up">
-        <div class="hero-bg"></div>
-        <h1>Hi, I'm <span>Irakam Chaithanya</span></h1>
-        <p>Digital Marketing Intern • SEO • Google Ads • Email Marketing • Web Design</p>
-        <a href="CHAITANYA resume.pdf" download>
-            <button>Download Resume</button>
-        </a>
-    </section>
 
-    <!-- About -->
-    <section id="about" data-aos="fade-up">
-        <h2>About Me</h2>
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-tag">DIGITAL MARKETING PORTFOLIO</div>
+
+        <h1>
+            Hi, I'm <span>Irakam Chaithanya</span>
+        </h1>
+
         <p>
-            I am a Digital Marketing Intern specializing in SEO, Google Ads, content strategy,
-            email marketing, and web design. I enjoy creating user-focused digital experiences
-            and analyzing performance metrics to improve business results.
+            Digital Marketing | SEO | AEO | Google Ads |
+            Performance Marketing | Content Strategy
         </p>
+
+        <p>
+            Exploring digital marketing through certifications,
+            practical projects and continuous learning.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a class="btn btn-primary"
+               href="CHAITANYA resume.pdf"
+               download>
+                Download Resume
+            </a>
+
+            <a class="btn btn-outline"
+               href="https://www.linkedin.com/in/chaithanya-irakam/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Connect on LinkedIn
+            </a>
+
+        </div>
+
     </section>
 
-    <!-- Skills -->
-    <section id="skills" data-aos="fade-up">
-        <h2>Core Skills</h2>
-        <div class="skill">
-            <p>SEO</p>
-            <div class="skill-bar">
-                <div class="fill" data-width="90%">90%</div>
-            </div>
+
+    <!-- ABOUT SECTION -->
+
+    <section id="about">
+
+        <h2 class="section-title">About Me</h2>
+
+        <p class="section-subtitle">
+            A little about my learning journey and professional interests.
+        </p>
+
+        <div class="about-content">
+
+            <p>
+                Hello! I'm Irakam Chaithanya, an aspiring Digital
+                Marketing professional passionate about SEO,
+                Answer Engine Optimization (AEO), Google Ads,
+                content marketing, email marketing and marketing analytics.
+            </p>
+
+            <p>
+                I completed college-based digital marketing training
+                conducted by Hive Minds, where I gained foundational
+                knowledge of digital marketing strategies, tools
+                and industry practices.
+            </p>
+
+            <p>
+                I have developed self-initiated projects to apply
+                my learning, including The Frugal Foodie SEO website,
+                email marketing campaigns and my personal digital
+                marketing portfolio.
+            </p>
+
+            <p>
+                I continuously explore AI-powered marketing,
+                search engine optimization, paid advertising
+                and emerging digital marketing trends.
+            </p>
+
+            <p>
+                My goal is to transform my knowledge into practical
+                marketing solutions and grow as a Digital Marketing
+                professional.
+            </p>
+
         </div>
-        <div class="skill">
-            <p>Google Ads</p>
-            <div class="skill-bar">
-                <div class="fill" data-width="85%">85%</div>
-            </div>
-        </div>
-        <div class="skill">
-            <p>Email Marketing</p>
-            <div class="skill-bar">
-                <div class="fill" data-width="80%">80%</div>
-            </div>
-        </div>
-        <div class="skill">
-            <p>Content Strategy</p>
-            <div class="skill-bar">
-                <div class="fill" data-width="85%">85%</div>
-            </div>
-        </div>
-        <div class="skill">
-            <p>Wix Website Design</p>
-            <div class="skill-bar">
-                <div class="fill" data-width="75%">75%</div>
-            </div>
-        </div>
-        <div class="skill">
-            <p>Marketing Analytics</p>
-            <div class="skill-bar">
-                <div class="fill" data-width="80%">80%</div>
-            </div>
-        </div>
+
     </section>
 
-    <!-- Projects -->
-    <section id="projects" data-aos="fade-up">
-        <h2>Featured Projects</h2>
-        <div class="project-container">
-            <div class="project-card" data-aos="zoom-in">
+
+    <!-- INDUSTRY TRAINING -->
+
+    <section id="training">
+
+        <h2 class="section-title">Industry Training</h2>
+
+        <p class="section-subtitle">
+            College-based learning and industry exposure.
+        </p>
+
+        <div class="card-grid">
+
+            <div class="card">
+
+                <span class="training-date">
+                    College Training Program
+                </span>
+
+                <h3>Digital Marketing Training</h3>
+
+                <h4>Hive Minds</h4>
+
+                <p>
+                    Participated in a college-based digital marketing
+                    training program conducted by Hive Minds.
+                    Gained foundational knowledge and exposure to
+                    SEO, Google Ads, AI-Powered Shopping Ads,
+                    Meta Ads, email marketing, content strategy
+                    and marketing analytics.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+
+        <h2 class="section-title">My Skills</h2>
+
+        <p class="section-subtitle">
+            Technologies, tools and marketing concepts I have learned.
+        </p>
+
+        <div class="skill-tags">
+
+            <span>On-Page SEO</span>
+            <span>Off-Page SEO</span>
+            <span>Keyword Research</span>
+            <span>Answer Engine Optimization</span>
+            <span>Google Ads Search</span>
+            <span>AI-Powered Shopping Ads</span>
+            <span>Meta Ads - Beginner</span>
+            <span>Email Marketing</span>
+            <span>Content Strategy</span>
+            <span>Marketing Analytics</span>
+            <span>Campaign Optimization Concepts</span>
+            <span>Wix Studio</span>
+            <span>Canva</span>
+            <span>Copywriting</span>
+            <span>Audience Segmentation</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+
+        <h2 class="section-title">Featured Projects</h2>
+
+        <p class="section-subtitle">
+            Explore my self-initiated digital marketing projects
+            and practical learning activities.
+        </p>
+
+        <div class="card-grid">
+
+            <div class="card">
+
                 <h3>The Frugal Foodie – SEO Project</h3>
-                <p>Self-initiated project focusing on website structure, keyword planning,
-                   SEO optimization, and content strategy.</p>
-                <a href="https://chaitanyairakam.wixstudio.com/the-frugal-foodie" target="_blank"><button>View Home</button></a>
-                <a href="https://chaitanyairakam.wixstudio.com/the-frugal-foodie/blog" target="_blank"><button>View Blog</button></a>
-                <a href="https://chaitanyairakam.wixstudio.com/the-frugal-foodie/pricing-plans/list" target="_blank"><button>View Pricing</button></a>
+
+                <p>
+                    A self-initiated niche website project focusing
+                    on website structure, keyword research,
+                    on-page SEO, content planning and user experience.
+                </p>
+
+                <div class="project-links">
+
+                    <a class="btn btn-secondary"
+                       href="https://chaitanyairakam.wixstudio.com/the-frugal-foodie"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View Website
+                    </a>
+
+                    <a class="btn btn-secondary"
+                       href="https://chaitanyairakam.wixstudio.com/the-frugal-foodie/blog"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View Blog
+                    </a>
+
+                </div>
+
             </div>
 
-            <div class="project-card" data-aos="zoom-in">
+
+            <div class="card">
+
                 <h3>Email Marketing Campaigns</h3>
-                <p>Created segmentation-based campaigns with subject line testing and engagement analysis.</p>
-                <a href="https://chaitanyairakam.wixsite.com/so/afPeFzLZ2" target="_blank"><button>Campaign 1</button></a>
-                <a href="https://chaitanyairakam.wixsite.com/so/61PeA-Z4q" target="_blank"><button>Campaign 2</button></a>
+
+                <p>
+                    Self-initiated email marketing practice involving
+                    campaign creation, audience segmentation,
+                    subject-line testing and engagement analysis.
+                </p>
+
+                <div class="project-links">
+
+                    <a class="btn btn-secondary"
+                       href="https://chaitanyairakam.wixsite.com/so/afPeFzLZ2"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Campaign 1
+                    </a>
+
+                    <a class="btn btn-secondary"
+                       href="https://chaitanyairakam.wixsite.com/so/61PeA-Z4q"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Campaign 2
+                    </a>
+
+                </div>
+
             </div>
 
-            <div class="project-card" data-aos="zoom-in">
-                <h3>Wix Website Designs</h3>
-                <p>Designed responsive and visually appealing websites using Wix Studio.</p>
-                <a href="https://chaitanyairakam.wixstudio.com/the-frugal-foodie" target="_blank"><button>View Website</button></a>
+
+            <div class="card">
+
+                <h3>Digital Marketing Portfolio</h3>
+
+                <p>
+                    Designed and developed a personal portfolio
+                    to showcase digital marketing projects,
+                    certifications, skills and learning achievements.
+                </p>
+
+                <a class="btn btn-secondary"
+                   href="https://github.com/chaitanyairakam474-droid/digital-marketing-portfolio"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View GitHub Repository
+                </a>
+
             </div>
+
         </div>
+
     </section>
 
-    <!-- Certificates -->
-    <section id="certificates" data-aos="fade-up">
-        <h2>Certificates</h2>
-        <div class="certificate-container">
 
-            <div class="certificate-card">
+    <!-- RESUME DOWNLOADS -->
+
+    <section id="resumes">
+
+        <h2 class="section-title">Explore My Resumes</h2>
+
+        <p class="section-subtitle">
+            Choose the resume that matches your area of interest.
+        </p>
+
+        <div class="card-grid">
+
+            <div class="card resume-card">
+
+                <span class="resume-label">GENERAL PROFILE</span>
+
+                <h3>Digital Marketing Resume</h3>
+
+                <p>
+                    My overall profile, education, skills,
+                    projects and certifications.
+                </p>
+
+                <a class="btn btn-secondary"
+                   href="CHAITANYA resume.pdf"
+                   download>
+                    Download Resume
+                </a>
+
+            </div>
+
+
+            <div class="card resume-card">
+
+                <span class="resume-label">SEO & CONTENT</span>
+
+                <h3>SEO & Content Marketing Resume</h3>
+
+                <p>
+                    Focused on SEO, AEO, keyword research,
+                    website optimization and content marketing.
+                </p>
+
+                <a class="btn btn-secondary"
+                   href="Chaitanya_SEO_Content_Marketing_Resume.pdf"
+                   download>
+                    Download Resume
+                </a>
+
+            </div>
+
+
+            <div class="card resume-card">
+
+                <span class="resume-label">PAID ADVERTISING</span>
+
+                <h3>Google Ads & Performance Marketing Resume</h3>
+
+                <p>
+                    Focused on Google Ads, Shopping Ads,
+                    campaign concepts and marketing analytics.
+                </p>
+
+                <a class="btn btn-secondary"
+                   href="Chaitanya_Google_Ads_Performance_Marketing_Resume.pdf"
+                   download>
+                    Download Resume
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CERTIFICATIONS -->
+
+    <section id="certificates">
+
+        <h2 class="section-title">Certifications & Learning</h2>
+
+        <p class="section-subtitle">
+            Certifications and courses completed in digital marketing.
+        </p>
+
+        <div class="card-grid">
+
+            <div class="card certificate-card">
+
+                <div class="certificate-icon">🔎</div>
+
                 <h3>SEMrush – SEO Fundamentals</h3>
-                <a href="https://static.semrush.com/academy/certificates/b8a8d65e33/chaitanya-irakam_4.pdf" target="_blank">
-                    <button>View Certificate</button>
+
+                <p>
+                    SEO fundamentals and search optimization learning.
+                </p>
+
+                <a class="btn btn-secondary"
+                   href="https://static.semrush.com/academy/certificates/b8a8d65e33/chaitanya-irakam_4.pdf"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View Certificate
                 </a>
+
             </div>
 
-            <div class="certificate-card">
+
+            <div class="card certificate-card">
+
+                <div class="certificate-icon">📝</div>
+
                 <h3>SEMrush – Content Marketing</h3>
-                <a href="https://static.semrush.com/academy/certificates/ded2497d5a/chaitanya-irakam_25.pdf" target="_blank">
-                    <button>View Certificate</button>
+
+                <p>
+                    Content marketing concepts and content strategy.
+                </p>
+
+                <a class="btn btn-secondary"
+                   href="https://static.semrush.com/academy/certificates/ded2497d5a/chaitanya-irakam_25.pdf"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View Certificate
                 </a>
+
             </div>
 
-            <div class="certificate-card">
-                <h3>Saylor Academy – BUS502: Strategic Marketing</h3>
-                <a href="https://learn.saylor.org/admin/tool/certificate/index.php?code=5115911558IC" target="_blank">
-                    <button>View Certificate</button>
+
+            <div class="card certificate-card">
+
+                <div class="certificate-icon">📊</div>
+
+                <h3>Saylor Academy – BUS502 Strategic Marketing</h3>
+
+                <p>
+                    Marketing strategy, competitive analysis,
+                    customer segmentation and brand positioning.
+                </p>
+
+                <a class="btn btn-secondary"
+                   href="https://learn.saylor.org/admin/tool/certificate/index.php?code=5115911558IC"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View Certificate
                 </a>
+
             </div>
 
-            <div class="certificate-card">
+
+            <div class="card certificate-card">
+
+                <div class="certificate-icon">📧</div>
+
                 <h3>HubSpot – Email Marketing</h3>
-                <a href="https://app-na2.hubspot.com/academy/achievements/h2sf6ts1/en/1/chaitanya-irakam/email-marketing" target="_blank">
-                    <button>View Certificate</button>
+
+                <p>
+                    Email marketing concepts and campaign learning.
+                </p>
+
+                <a class="btn btn-secondary"
+                   href="https://app-na2.hubspot.com/academy/achievements/h2sf6ts1/en/1/chaitanya-irakam/email-marketing"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View Certificate
                 </a>
+
             </div>
 
-            <div class="certificate-card">
-                <h3>Google – AI-Powered Shopping Ads Certification</h3>
-                <a href="https://drive.google.com/file/d/18XMIOdSVFjt596VrrHNZrozh7GGVqGe5/view?usp=sharing" target="_blank">
-                    <button>View Certificate</button>
+
+            <div class="card certificate-card">
+
+                <div class="certificate-icon">🛍️</div>
+
+                <h3>Google – AI-Powered Shopping Ads</h3>
+
+                <p>
+                    AI-driven Shopping campaigns, product visibility
+                    and campaign optimization concepts.
+                </p>
+
+                <a class="btn btn-secondary"
+                   href="https://drive.google.com/file/d/18XMIOdSVFjt596VrrHNZrozh7GGVqGe5/view?usp=sharing"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View Certificate
                 </a>
+
             </div>
 
-            <div class="certificate-card">
-                <h3>Saylor Academy – BUS632: Digital Marketing & Advertising</h3>
-                <a href="https://drive.google.com/file/d/1N6DKamX0-HtOCykc4m6msgRFZBWbj1i3/view?usp=sharing" target="_blank">
-                    <button>View Certificate</button>
+
+            <div class="card certificate-card">
+
+                <div class="certificate-icon">🎓</div>
+
+                <h3>Saylor Academy – BUS632 Digital Marketing & Advertising</h3>
+
+                <p>
+                    Digital marketing strategy, advertising fundamentals
+                    and performance analysis.
+                </p>
+
+                <a class="btn btn-secondary"
+                   href="https://drive.google.com/file/d/1N6DKamX0-HtOCykc4m6msgRFZBWbj1i3/view?usp=sharing"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View Certificate
                 </a>
+
             </div>
 
-            <div class="certificate-card">
-                <h3>Google Ads Display Certification</h3>
-                <a href="https://drive.google.com/file/d/18XMIOdSVFjt596VrrHNZrozh7GGVqGe5/view?usp=sharing" target="_blank">
-                    <button>View Certificate</button>
-                </a>
-            </div>
 
-            <div class="certificate-card">
-                <h3>Google Ads Search Certification</h3>
-                <a href="https://drive.google.com/file/d/1N6DKamX0-HtOCykc4m6msgRFZBWbj1i3/view?usp=sharing" target="_blank">
-                    <button>View Certificate</button>
+            <div class="card certificate-card">
+
+                <div class="certificate-icon">🤖</div>
+
+                <h3>HubSpot Academy – AEO Fundamentals</h3>
+
+                <p>
+                    Answer Engine Optimization and content discovery
+                    in AI-powered search experiences.
+                </p>
+
+                <a class="btn btn-secondary"
+                   href="https://lnkd.in/p/dyq5Wnd9"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View LinkedIn Announcement
                 </a>
+
             </div>
 
         </div>
+
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" data-aos="fade-up">
-        <h2>Contact Me</h2>
-        <p>You can reach me through the following:</p>
 
-        <a href="mailto:chaitanyairakam474@gmail.com">
-            📧 Email: chaitanyairakam474@gmail.com
-        </a>
+    <!-- CONTACT -->
 
-        <a href="tel:+917842059489">
-            📞 Phone: +91 7842059489
-        </a>
+    <section id="contact">
 
-        <a href="https://www.linkedin.com/in/chaitanya-irakam-0a0a25398/" target="_blank">
-            🔗 LinkedIn: View Profile
-        </a>
+        <h2 class="section-title">Let's Connect</h2>
+
+        <p class="section-subtitle">
+            Interested in digital marketing opportunities,
+            collaborations and professional connections?
+            Feel free to reach out.
+        </p>
+
+        <div class="contact-links">
+
+            <a href="mailto:chaitanyairakam474@gmail.com">
+                Email Me
+            </a>
+
+            <a href="tel:+918978303120">
+                Call Me
+            </a>
+
+            <a href="https://www.linkedin.com/in/chaithanya-irakam/"
+               target="_blank"
+               rel="noopener noreferrer">
+                LinkedIn Profile
+            </a>
+
+            <a href="https://github.com/chaitanyairakam474-droid/digital-marketing-portfolio"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub
+            </a>
+
+        </div>
+
     </section>
 
-    <!-- AOS JS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init();
-        // Animate skill bars
-        window.addEventListener('load', () => {
-            const fills = document.querySelectorAll('.fill');
-            fills.forEach(fill => {
-                const width = fill.getAttribute('data-width');
-                fill.style.width = width;
-            });
-        });
-    </script>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Irakam Chaithanya.
+            Digital Marketing Portfolio.
+        </p>
+
+        <p>
+            Prepare. Practice. Rise.
+        </p>
+
+    </footer>
 
 </body>
 </html>
+
+  
+
+    
+     
+    
+                
+
+ 
